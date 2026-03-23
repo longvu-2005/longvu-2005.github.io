@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Long Vũ | Portfolio</title>
+        <link rel="stylesheet" href="css/home.css">
+    </head>
+    <body>
+
+        <header>
+            <img class="logo" src="images/DSC4.png" alt="logo">
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Skills</a>
+                <a href="#">Projects</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+
+        <div class="horizontal-wrapper">
+            <div class="main-container">
+                <section class="hero">
+                    <div class="hero-text">
+                        <h2>LONG VŨ</h2>
+                        <p>Web Developer / FPT UNIVERSITY</p>
+                        <div class="btn-group">
+                            <button class="btn">Projects</button>
+                            <button class="btn btn-outline">Contact</button>
+                        </div>
+                    </div>
+                    <img src="images/DSC04247.JPG" alt="avatar" class="avatar">
+                </section>
+
+                <section id="about">
+                    <h2>About Me</h2>
+                    <p>I am a Front-end Developer passionate about building modern, user-friendly web interfaces and optimizing user experience. I have a strong foundation in HTML, CSS, and JavaScript.</p>
+                </section>
+
+                <section id="skills">
+                    <h2>Skills</h2>
+                    <div class="skill-list">
+                        <span>HTML</span> 
+
+                        <span>CSS</span> 
+                        <span>JS</span>
+                        <span>Java</span>
+                    </div>
+                </section>
+
+                <section id="projects">
+                    <h2>Projects</h2>
+                    <div class="project-card">
+                        <h3>Responsive Web</h3>
+                        <a href="#">View Link</a>
+                    </div>
+                </section>
+
+                <section id="contact">
+                    <h2>Contact</h2>
+                    <p>📧 Vuvangialong02@gmail.com</p>
+                    <p>📞 0789273903</p>
+                </section>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Long Vu - FPT University Student</p>
+        </footer>
+
+        <script>
+            const scrollContainer = document.querySelector('.main-container');
+            scrollContainer.addEventListener('wheel', (evt) => {
+                evt.preventDefault();
+                scrollContainer.scrollLeft += evt.deltaY;
+            });
+        </script>
+
+    </body>
+</html>

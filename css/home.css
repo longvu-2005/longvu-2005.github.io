@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: url("../images/DSC03904.JPG") no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    /* Quan trọng: Cho phép cuộn dọc toàn trang */
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    height: 100px;
+}
+
+.logo { height: 70px; }
+nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; }
+
+/* VÙNG CUỘN NGANG */
+.horizontal-wrapper {
+    padding: 50px 0;
+    width: 100%;
+}
+
+.main-container {
+    display: flex;
+    overflow-x: auto;   /* Cho phép kéo ngang */
+    overflow-y: hidden; /* Chặn cuộn dọc bên trong khối này */
+    scroll-snap-type: x mandatory;
+    padding-bottom: 20px;
+    cursor: grab;
+}
+
+/* Tùy chỉnh thanh cuộn ngang cho đẹp */
+.main-container::-webkit-scrollbar { height: 6px; }
+.main-container::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+}
+
+/* CÁC SECTION */
+section {
+    flex: 0 0 80vw; /* Mỗi ô chiếm 80% chiều ngang màn hình */
+    margin: 0 20px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+    scroll-snap-align: center;
+    min-height: 400px; /* Chiều cao tối thiểu của ô */
+}
+
+.hero { display: flex; align-items: center; justify-content: space-between; }
+.avatar { width: 220px; height: 220px; border-radius: 50%; border: 5px solid white; }
+
+/* FOOTER - Nằm dưới cùng, muốn thấy phải kéo chuột xuống */
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(0,0,0,0.4);
+    width: 100%;
+}
+
+/* RESPONSIVE: Quay về dọc hoàn toàn khi dùng điện thoại */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+    section {
+        flex: none;
+        width: 90%;
+        margin: 10px auto;
+    }
+    header { padding: 10px 20px; flex-direction: column; height: auto; }
+}
